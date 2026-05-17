@@ -204,6 +204,7 @@ RABBITMQ_URL=amqp://admin:admin123@localhost:5672/
 # The platform's hot wallet that signs and sends SOL to validators.
 # See the "Solana Setup" section below to generate this key.
 PLATFORM_PRIVATE_KEY=your_base58_encoded_solana_private_key
+SOLANA_RPC_URL=https://api.devnet.solana.com
 
 # ─── JWT ─────────────────────────────────────────────────────────
 # A secret string used to sign JWTs (use a long random string)
@@ -359,6 +360,7 @@ Full reference of all environment variables:
 | `DATABASE_URL` | ✅ | — | PostgreSQL connection string |
 | `RABBITMQ_URL` | ✅ | — | RabbitMQ AMQP connection string |
 | `PLATFORM_PRIVATE_KEY` | ✅ | — | Platform's Solana wallet (base58) used to pay validators |
+| `SOLANA_RPC_URL` | ❌ | `https://api.devnet.solana.com` | Solana RPC endpoint used for network status checks |
 | `JWT_PUBLIC_KEY` | ✅ | — | Secret key for signing/verifying JWT tokens |
 | `PORT` | ❌ | `8080` | HTTP port for the API server |
 | `HUB_URL` | ❌ | `ws://localhost:8081` | WebSocket address validators connect to |
@@ -585,6 +587,18 @@ Soft-delete (disable) a monitored website.
 ---
 
 ### Validator & Payouts
+
+#### `GET /api/v1/network/latest-blockhash`
+Fetch the latest finalized Solana Devnet blockhash.
+
+**Response `200`:**
+```json
+{
+  "blockhash": "5K7mVwYp8pJc4f2q6XGkz9nQ1b3sD8rT6uH2mL4aP9xC",
+  "slot": 12345678,
+  "cluster": "devnet"
+}
+```
 
 #### `GET /api/v1/validator/:validatorId/balance`
 Get a validator's current pending payout balance.
