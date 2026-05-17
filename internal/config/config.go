@@ -15,6 +15,8 @@ type Config struct {
 	JWTSecret string
 	Port      string
 	HubURL    string
+
+	SolanaRPCURL string
 }
 
 func Load() *Config {
@@ -31,6 +33,8 @@ func Load() *Config {
 		JWTSecret: getEnv("JWT_SECRET", "super-secret-key-change-me"),
 		Port:      getEnv("PORT", "8080"),
 		HubURL:    getEnv("HUB_URL", "ws://localhost:8081"),
+
+		SolanaRPCURL: getEnv("SOLANA_RPC_URL", "https://api.devnet.solana.com"),
 	}
 }
 

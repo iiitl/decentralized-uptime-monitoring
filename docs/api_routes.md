@@ -128,6 +128,20 @@ Stop monitoring a website (soft delete).
 
 ## Validator & Payouts
 
+### Get Latest Blockhash
+Fetch the latest finalized Solana Devnet blockhash.
+-   **URL**: `/api/v1/network/latest-blockhash`
+-   **Method**: `GET`
+-   **Auth**: Public
+-   **Response** (`200 OK`):
+    ```json
+    {
+      "blockhash": "5K7mVwYp8pJc4f2q6XGkz9nQ1b3sD8rT6uH2mL4aP9xC",
+      "slot": 12345678,
+      "cluster": "devnet"
+    }
+    ```
+
 ### Request Payout
 Queue a payout for accumulated validator rewards.
 -   **URL**: `/api/v1/payout/:validatorId`
